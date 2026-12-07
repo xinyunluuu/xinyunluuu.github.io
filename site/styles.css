@@ -188,6 +188,7 @@ h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   column-gap: 1rem;
   align-items: start;
 }
+.education-entry .entry-body { grid-column: 2; }
 .internship .entry-meta, .education-entry .entry-meta { text-align: right; }
 .internship h3 a, .education-entry h3 a { color: var(--accent); text-decoration-color: currentColor; }
 .entry-body .internship-role { color: var(--muted); font-size: .865rem; font-weight: 600; margin-top: .12rem; }
