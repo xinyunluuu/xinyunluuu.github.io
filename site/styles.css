@@ -123,12 +123,20 @@ h1 {
   border: 1px solid var(--line);
   border-radius: .9rem .2rem .9rem .2rem;
 }
-.portrait img {
-  width: 100%;
-  height: auto;
+.portrait-crop {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 194 / 250;
-  object-fit: cover;
   border-radius: .55rem .1rem .55rem .1rem;
+}
+.portrait-crop img {
+  /* Show a 580px-wide crop starting at (350, 560) in the original photo. */
+  position: absolute;
+  width: 186.21%;
+  max-width: none;
+  height: auto;
+  inset-inline-start: -60.34%;
+  inset-block-start: -74.92%;
 }
 .link-list { gap: .4rem 1rem; }
 .link-list a { font-size: .875rem; font-weight: 700; }
