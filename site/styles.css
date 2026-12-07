@@ -95,11 +95,93 @@ img { display: block; max-width: 100%; }
 .preferences button:hover { background: var(--wash); }
 
 .intro {
+  position: relative;
+  isolation: isolate;
   padding: 3.65rem 0 3.3rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 11.75rem;
   gap: clamp(1.5rem, 6vw, 5rem);
   align-items: start;
+}
+.intro-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: .75rem -1.6rem .75rem auto;
+  width: min(37rem, 100%);
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--accent);
+  -webkit-mask-image: radial-gradient(ellipse at 77% 38%, #000 37%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 77% 38%, #000 37%, transparent 76%);
+}
+.intro-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 11%, #000 55%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent 11%, #000 55%, #000 86%, transparent);
+  opacity: .14;
+}
+.intro-trace {
+  position: absolute;
+  inset-block-start: var(--trace-top);
+  inset-inline-end: var(--trace-end);
+  width: var(--trace-run);
+  height: var(--trace-rise);
+  border-inline-start: 1px solid color-mix(in srgb, currentColor 33%, transparent);
+  border-block-end: 1px solid color-mix(in srgb, currentColor 33%, transparent);
+  border-end-start-radius: .4rem;
+}
+.intro-trace:nth-child(1) {
+  --trace-top: .8rem;
+  --trace-end: 1rem;
+  --trace-run: 13rem;
+  --trace-rise: 1.65rem;
+  --trace-delay: .1s;
+}
+.intro-trace:nth-child(2) {
+  --trace-top: 8.7rem;
+  --trace-end: .6rem;
+  --trace-run: 8rem;
+  --trace-rise: 2.6rem;
+  --trace-delay: .7s;
+}
+.intro-trace:nth-child(3) {
+  --trace-top: 16.6rem;
+  --trace-end: 2.9rem;
+  --trace-run: 17rem;
+  --trace-rise: 2.8rem;
+  --trace-delay: 1.25s;
+}
+.intro-trace::before, .intro-trace::after {
+  content: "";
+  position: absolute;
+  width: .34rem;
+  height: .34rem;
+  inset-inline-start: -.2rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.intro-trace::before { inset-block-start: -.17rem; opacity: .43; }
+.intro-trace::after {
+  inset-block-end: -.2rem;
+  opacity: .38;
+  transform: translateX(var(--trace-run));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-trace::after {
+    box-shadow: 0 0 .5rem color-mix(in srgb, currentColor 45%, transparent);
+    animation: trace-signal 2.85s var(--trace-delay) ease-in-out both;
+  }
+}
+@keyframes trace-signal {
+  0% { opacity: 0; transform: translateX(0); }
+  18%, 72% { opacity: .85; }
+  100% { opacity: .38; transform: translateX(var(--trace-run)); }
 }
 h1 {
   font: 600 clamp(3.25rem, 7.2vw, 5.1rem)/.98 var(--serif);
@@ -253,6 +335,7 @@ h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .header-inner { grid-template-columns: 1fr auto; gap: .6rem 1rem; padding: .75rem 0; }
   .main-nav { grid-area: 2 / 1 / 3 / -1; }
   .intro { padding: 2.35rem 0 2.25rem; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) 7.25rem; }
+  .intro-backdrop { inset-inline-end: -1.125rem; }
   .entry { grid-template-columns: 7.1rem minmax(0, 1fr); column-gap: .85rem; }
   .internship, .education-entry { grid-template-columns: var(--mark-size) minmax(0, 1fr); }
   .internship .entry-meta, .education-entry .entry-meta { grid-column: 2; text-align: left; }
@@ -261,6 +344,9 @@ h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 @media (max-width: 31rem) {
   .shell { width: calc(100% - 2rem); }
   .intro { grid-template-columns: minmax(0, 1fr) 5.65rem; column-gap: .75rem; row-gap: .9rem; }
+  .intro-backdrop { inset-inline-end: -.85rem; width: min(20rem, 100%); max-height: 19rem; }
+  .intro-trace:nth-child(2) { --trace-top: 4.5rem; --trace-run: 5.25rem; }
+  .intro-trace:nth-child(3) { display: none; }
   .intro-copy { display: contents; }
   h1, .affiliation { grid-column: 1; }
   h1 { align-self: end; font-size: clamp(2.45rem, 10vw, 3.15rem); }
