@@ -1,68 +1,55 @@
 const root = document.documentElement;
-const languageToggle = document.querySelector("#language-toggle");
-const themeToggle = document.querySelector("#theme-toggle");
-const menuToggle = document.querySelector("#menu-toggle");
-const mobileNav = document.querySelector("#mobile-nav");
+const languageButton = document.querySelector("#language-toggle");
+const themeButton = document.querySelector("#theme-toggle");
+const darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
 
-const savedTheme = localStorage.getItem("xinyun-theme");
-const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-root.dataset.theme = savedTheme || preferredTheme;
-
-const setThemeLabel = () => {
-  const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-  themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
-};
-
-setThemeLabel();
-
-themeToggle.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("xinyun-theme", root.dataset.theme);
-  setThemeLabel();
-});
-
-languageToggle.addEventListener("click", () => {
-  const nextLanguage = root.dataset.language === "en" ? "zh" : "en";
-  root.dataset.language = nextLanguage;
-  root.lang = nextLanguage === "zh" ? "zh-CN" : "en";
-  languageToggle.textContent = nextLanguage === "en" ? "中文" : "EN";
-  document.title = nextLanguage === "en"
-    ? "Xinyun Lu — Reliable AI & Optimization"
-    : "卢欣芸 — 可靠 AI 与运筹优化";
-});
-
-const closeMenu = () => {
-  menuToggle.setAttribute("aria-expanded", "false");
-  mobileNav.hidden = true;
-};
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  mobileNav.hidden = isOpen;
-});
-
-mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const reveals = document.querySelectorAll(".reveal");
-
-if (reducedMotion || !("IntersectionObserver" in window)) {
-  reveals.forEach((element) => element.classList.add("is-visible"));
-} else {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const delay = entry.target.dataset.delay || "0";
-        entry.target.style.transitionDelay = `${delay}ms`;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.12 },
-  );
-  reveals.forEach((element) => observer.observe(element));
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The page remains usable when storage is disabled.
+  }
+}
+
+function updateControls() {
+  const chinese = root.dataset.language === "zh";
+  const dark = root.dataset.theme === "dark";
+
+  root.lang = chinese ? "zh-CN" : "en";
+  document.title = chinese ? "卢欣芸 · Xinyun Lu" : "Xinyun Lu · 卢欣芸";
+  languageButton.textContent = chinese ? "EN" : "中文";
+  languageButton.setAttribute("aria-label", chinese ? "Switch to English" : "切换到中文");
+  themeButton.textContent = chinese ? (dark ? "浅色" : "深色") : (dark ? "Light" : "Dark");
+  themeButton.setAttribute("aria-label", chinese
+    ? (dark ? "切换到浅色模式" : "切换到深色模式")
+    : (dark ? "Switch to light theme" : "Switch to dark theme"));
+}
+
+const savedTheme = readPreference("xinyun-theme");
+root.dataset.theme = savedTheme === "dark" || savedTheme === "light"
+  ? savedTheme
+  : (darkPreference.matches ? "dark" : "light");
+root.dataset.language = readPreference("xinyun-language") === "zh" ? "zh" : "en";
+updateControls();
+languageButton.hidden = false;
+themeButton.hidden = false;
+
+languageButton.addEventListener("click", () => {
+  root.dataset.language = root.dataset.language === "en" ? "zh" : "en";
+  savePreference("xinyun-language", root.dataset.language);
+  updateControls();
+});
+
+themeButton.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  savePreference("xinyun-theme", root.dataset.theme);
+  updateControls();
+});

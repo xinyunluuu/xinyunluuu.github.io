@@ -1,391 +1,220 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-language="en">
+<html lang="en" data-language="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Xinyun Lu is a researcher and builder working across reliable AI, operations research, causal machine learning, and financial intelligence."
-    />
-    <meta name="author" content="Xinyun Lu" />
-    <meta name="theme-color" content="#f3efe6" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Xinyun Lu — Reliable AI & Optimization" />
-    <meta
-      property="og:description"
-      content="Research and selected work at the intersection of reliable AI, operations research, and financial intelligence."
-    />
-    <meta property="og:image" content="assets/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Xinyun Lu — Reliable AI & Optimization" />
-    <meta
-      name="twitter:description"
-      content="Research and selected work at the intersection of reliable AI, operations research, and financial intelligence."
-    />
-    <meta name="twitter:image" content="assets/og.png" />
-    <title>Xinyun Lu — Reliable AI & Optimization</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Noto+Serif+SC:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Xinyun Lu, a finance master's student at Shanghai Jiao Tong University working on AI agents, reinforcement learning, and optimization.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Xinyun Lu · 卢欣芸">
+    <meta property="og:description" content="Research, experience, and interviews on AI agents, quantitative investing, and operations research.">
+    <meta property="og:url" content="https://xinyunluuu.github.io/">
+    <meta property="og:image" content="https://xinyunluuu.github.io/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Xinyun Lu · 卢欣芸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
 
     <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label="Xinyun Lu, home">
-        <span class="brand-mark">XL</span>
-        <span class="brand-name">Xinyun Lu</span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#about"><span class="copy-en">About</span><span class="copy-zh">关于</span></a>
-        <a href="#research"><span class="copy-en">Research</span><span class="copy-zh">研究</span></a>
-        <a href="#experience"><span class="copy-en">Experience</span><span class="copy-zh">经历</span></a>
-        <a href="#writing"><span class="copy-en">Writing</span><span class="copy-zh">文章</span></a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="text-button" id="language-toggle" type="button" aria-label="切换语言">中文</button>
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <span class="theme-icon" aria-hidden="true">◐</span>
-        </button>
-        <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
-          <span></span><span></span>
-          <span class="sr-only">Open menu</span>
-        </button>
+      <div class="shell header-inner">
+        <a class="wordmark" href="#top"><span class="en">Xinyun Lu</span><span class="zh">卢欣芸</span></a>
+        <nav class="main-nav" aria-label="Sections / 页面导航">
+          <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
+          <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+          <a href="#interviews"><span class="en">Interviews</span><span class="zh">采访</span></a>
+        </nav>
+        <div class="preferences">
+          <button id="language-toggle" type="button" hidden>中文</button>
+          <button id="theme-toggle" type="button" hidden>Dark</button>
+        </div>
       </div>
     </header>
 
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <a href="#about"><span class="copy-en">About</span><span class="copy-zh">关于</span></a>
-      <a href="#research"><span class="copy-en">Research</span><span class="copy-zh">研究</span></a>
-      <a href="#experience"><span class="copy-en">Experience</span><span class="copy-zh">经历</span></a>
-      <a href="#writing"><span class="copy-en">Writing</span><span class="copy-zh">文章</span></a>
-    </nav>
-
-    <main id="main">
-      <section class="hero section-shell" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span class="copy-en">Reliable AI · Operations Research · FinTech</span>
-            <span class="copy-zh">可靠 AI · 运筹优化 · 金融科技</span>
-          </p>
-          <h1 id="hero-title">
-            <span class="copy-en">Turning rigorous models into decisions people can <em>trust.</em></span>
-            <span class="copy-zh zh-display">让严谨的模型，成为人们可以<em>信任</em>的决策。</span>
+    <main class="shell" id="main">
+      <section class="intro" id="about" aria-labelledby="name">
+        <div class="intro-copy">
+          <h1 id="name">
+            <span class="en">Xinyun Lu <span class="name-reading" lang="zh-CN">卢欣芸</span></span>
+            <span class="zh">卢欣芸 <span class="name-reading" lang="en">Xinyun Lu</span></span>
           </h1>
-          <p class="hero-intro">
-            <span class="copy-en">
-              I'm <strong>Xinyun Lu</strong>, a researcher and builder working across reliable machine learning,
-              operations research, and financial intelligence. I care about systems that are not only capable,
-              but also measurable, grounded, and useful.
-            </span>
-            <span class="copy-zh">
-              我是<strong>卢欣芸</strong>，关注可靠机器学习、运筹优化与金融智能的研究者和实践者。我希望构建的不只是
-              “能用”的智能系统，更是可衡量、有依据、值得信任的系统。
-            </span>
+          <p class="affiliation">
+            <span class="en">Master’s student in Finance, Shanghai Jiao Tong University</span>
+            <span class="zh">上海交通大学安泰经济与管理学院 · 金融学硕士在读</span>
           </p>
-
-          <div class="hero-links">
-            <a class="primary-link" href="#research">
-              <span class="copy-en">Explore my research</span><span class="copy-zh">查看我的研究</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              class="secondary-link"
-              href="https://www.linkedin.com/in/xinyun-lu-06838a339/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div class="hero-meta" aria-label="Current academic status">
-            <div>
-              <span class="meta-label"><span class="copy-en">Currently</span><span class="copy-zh">当前</span></span>
-              <span class="copy-en">Incoming M.S. at Shanghai Jiao Tong University</span>
-              <span class="copy-zh">上海交通大学硕士研究生（即将入学）</span>
-            </div>
-            <div>
-              <span class="meta-label"><span class="copy-en">Based in</span><span class="copy-zh">所在地</span></span>
-              <span class="copy-en">Shanghai, China</span>
-              <span class="copy-zh">中国 · 上海</span>
-            </div>
+          <p class="bio">
+            <span class="en">My research interests are <strong>AI agents and reinforcement learning</strong>, with applications in financial decision-making, quantitative investing, and operations research.</span>
+            <span class="zh">我的研究兴趣是<strong>大模型智能体与强化学习</strong>，以及它们在金融决策、量化投资与运筹优化中的应用。</span>
+          </p>
+          <p class="bio">
+            <span class="en">I work on how agents plan, revise, and verify their work in executable environments. I previously studied statistics at Shanghai University of Finance and Economics.</span>
+            <span class="zh">我关注智能体如何在可执行的工作环境里规划任务、修改方案和验证结果。本科毕业于上海财经大学统计学实验班。</span>
+          </p>
+          <div class="link-list intro-links" aria-label="Profile links / 个人链接">
+            <a href="https://github.com/xinyunluuu">GitHub</a>
+            <a href="https://www.linkedin.com/in/xinyun-lu-06838a339/">LinkedIn</a>
           </div>
         </div>
-
-        <div class="portrait-column reveal" data-delay="120">
-          <div class="portrait-frame">
-            <div class="portrait-orbit orbit-one" aria-hidden="true"></div>
-            <div class="portrait-orbit orbit-two" aria-hidden="true"></div>
-            <div class="portrait-image-wrap">
-              <img src="assets/xinyun-lu.jpg" alt="Portrait of Xinyun Lu" width="194" height="250" />
-            </div>
-            <span class="portrait-index" aria-hidden="true">01</span>
-          </div>
-          <p class="portrait-caption">
-            <span class="copy-en">Statistics-trained. Systems-minded.<br />Always asking what makes an answer reliable.</span>
-            <span class="copy-zh">统计学训练，系统性思考。<br />始终追问：什么让一个答案真正可靠？</span>
-          </p>
-        </div>
+        <figure class="portrait">
+          <img src="assets/xinyun-lu.jpg" alt="Xinyun Lu / 卢欣芸" width="194" height="250" fetchpriority="high">
+        </figure>
       </section>
 
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>RELIABLE MACHINE LEARNING</span><i>✦</i><span>OPERATIONS RESEARCH</span><i>✦</i>
-          <span>CAUSAL INFERENCE</span><i>✦</i><span>FINANCIAL INTELLIGENCE</span><i>✦</i>
-          <span>RELIABLE MACHINE LEARNING</span><i>✦</i><span>OPERATIONS RESEARCH</span><i>✦</i>
-          <span>CAUSAL INFERENCE</span><i>✦</i><span>FINANCIAL INTELLIGENCE</span><i>✦</i>
-        </div>
-      </div>
-
-      <section class="about section-shell section-pad" id="about" aria-labelledby="about-title">
-        <div class="section-heading reveal">
-          <p class="section-number">01 / <span class="copy-en">About</span><span class="copy-zh">关于</span></p>
-          <h2 id="about-title">
-            <span class="copy-en">At the intersection of <em>ideas</em> and implementation.</span>
-            <span class="copy-zh zh-display">在<em>研究</em>与落地的交叉处。</span>
-          </h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-story reveal">
-            <p class="lead">
-              <span class="copy-en">
-                My work begins with a simple question: how can we make complex AI systems more reliable in the
-                decisions that actually matter?
-              </span>
-              <span class="copy-zh">我的研究始于一个简单的问题：在真正重要的决策中，如何让复杂的 AI 系统更可靠？</span>
-            </p>
-            <p>
-              <span class="copy-en">
-                With a foundation in statistics and experience spanning optimization agents, causal machine learning,
-                quantitative research, and multimodal document intelligence, I move comfortably between theory,
-                experiments, and deployable systems.
-              </span>
-              <span class="copy-zh">
-                以统计学为基础，我的实践横跨运筹智能体、因果机器学习、量化研究与多模态文档智能，乐于在理论、实验与
-                可部署系统之间往返。
-              </span>
-            </p>
-          </div>
-
-          <div class="focus-list reveal" data-delay="100">
-            <article class="focus-item">
-              <span class="focus-index">A</span>
-              <div>
-                <h3><span class="copy-en">Trustworthy learning</span><span class="copy-zh">可信机器学习</span></h3>
-                <p><span class="copy-en">Reliability, uncertainty, conformal inference, and causal decisions.</span><span class="copy-zh">可靠性、不确定性、共形推断与因果决策。</span></p>
-              </div>
-            </article>
-            <article class="focus-item">
-              <span class="focus-index">B</span>
-              <div>
-                <h3><span class="copy-en">Optimization agents</span><span class="copy-zh">运筹优化智能体</span></h3>
-                <p><span class="copy-en">AI systems that build, revise, execute, and explain optimization models.</span><span class="copy-zh">能够构建、修订、执行并解释优化模型的 AI 系统。</span></p>
-              </div>
-            </article>
-            <article class="focus-item">
-              <span class="focus-index">C</span>
-              <div>
-                <h3><span class="copy-en">Financial intelligence</span><span class="copy-zh">金融智能</span></h3>
-                <p><span class="copy-en">Structured reasoning over noisy markets, documents, and time series.</span><span class="copy-zh">面向市场、文档与时序数据的结构化智能。</span></p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="education-strip reveal">
-          <div class="education-label"><span class="copy-en">Education</span><span class="copy-zh">教育背景</span></div>
-          <div class="education-entry">
-            <span class="education-year">2026 — 2028</span>
-            <div>
-              <h3><span class="copy-en">Shanghai Jiao Tong University</span><span class="copy-zh">上海交通大学</span></h3>
-              <p><span class="copy-en">M.S., Antai College of Economics & Management · Intelligent Computing Institute</span><span class="copy-zh">安泰经济与管理学院 · 智能计算研究院，硕士</span></p>
+      <section class="section" id="research" aria-labelledby="research-title">
+        <h2 id="research-title"><span class="en">Selected research</span><span class="zh">研究工作</span></h2>
+        <div class="entries">
+          <article class="entry">
+            <div class="entry-meta">
+              <span class="en">Preprint</span><span class="zh">预印本</span>
+              <time datetime="2026">2026</time>
             </div>
-          </div>
-          <div class="education-entry">
-            <span class="education-year">2022 — 2026</span>
-            <div>
-              <h3><span class="copy-en">Shanghai University of Finance and Economics</span><span class="copy-zh">上海财经大学</span></h3>
-              <p><span class="copy-en">B.S. in Statistics, School of Statistics & Data Science</span><span class="copy-zh">统计与数据科学学院，统计学学士</span></p>
+            <div class="entry-body">
+              <h3><a href="https://arxiv.org/abs/2605.28158">OR-Space: A Full-Lifecycle Workspace Benchmark for Industrial Optimization Agents</a></h3>
+              <p class="authors">Chenyu Zhou, <strong>Xinyun Lu</strong>, Jiangyue Zhao, Jianghao Lin, Dongdong Ge, Yinyu Ye</p>
+              <p><span class="en">A benchmark of 300 executable tasks for evaluating whether agents can build, revise, and explain optimization models across business requirements, data, code, and solver records.</span><span class="zh">包含 300 个可执行任务，用于评测智能体能否结合业务需求、数据、代码和求解记录，构建、修订并解释工业优化模型。</span></p>
+              <div class="link-list">
+                <a href="https://arxiv.org/abs/2605.28158">arXiv</a>
+                <a href="https://github.com/0xzhouchenyu/OR-Space">GitHub</a>
+                <a href="https://huggingface.co/datasets/Chenyu-Zhou/OR-Space"><span class="en">Hugging Face dataset</span><span class="zh">Hugging Face 数据集</span></a>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="research section-pad" id="research" aria-labelledby="research-title">
-        <div class="section-shell">
-          <div class="section-heading section-heading-row reveal">
-            <div>
-              <p class="section-number">02 / <span class="copy-en">Selected research</span><span class="copy-zh">代表研究</span></p>
-              <h2 id="research-title">
-                <span class="copy-en">Research built for the <em>real world.</em></span>
-                <span class="copy-zh zh-display">为<em>真实世界</em>而做的研究。</span>
-              </h2>
-            </div>
-            <p class="section-note">
-              <span class="copy-en">From the reliability of individual decisions to the full lifecycle of industrial optimization agents.</span>
-              <span class="copy-zh">从个体决策的可靠性，到工业运筹智能体的完整生命周期。</span>
-            </p>
-          </div>
-
-          <div class="paper-list">
-            <article class="paper-card reveal">
-              <div class="paper-meta">
-                <span>arXiv:2605.28158</span>
-                <span>2026</span>
-              </div>
-              <div class="paper-content">
-                <p class="paper-type"><span class="copy-en">AI × Operations Research</span><span class="copy-zh">人工智能 × 运筹学</span></p>
-                <h3>OR-Space: A Full-Lifecycle Workspace Benchmark for Industrial Optimization Agents</h3>
-                <p class="paper-authors">Chenyu Zhou, <strong>Xinyun Lu</strong>, Jiangyue Zhao, Jianghao Lin, Dongdong Ge, Yinyu Ye</p>
-                <p class="paper-summary">
-                  <span class="copy-en">A benchmark for testing whether AI agents can build, revise, and explain industrial optimization models inside realistic, executable workspaces.</span>
-                  <span class="copy-zh">面向真实可执行工作区，评测 AI 智能体能否完成工业优化模型的构建、修订与可信解释。</span>
-                </p>
-              </div>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2605.28158" target="_blank" rel="noreferrer">Paper <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/0xzhouchenyu/LoopOR" target="_blank" rel="noreferrer">LoopOR <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="paper-card reveal" data-delay="80">
-              <div class="paper-meta">
-                <span>arXiv:2607.03161</span>
-                <span>2026</span>
-              </div>
-              <div class="paper-content">
-                <p class="paper-type"><span class="copy-en">Causal ML × Reliability</span><span class="copy-zh">因果机器学习 × 可靠性</span></p>
-                <h3>Denoised Conformal Alignment for Reliable Selection of Conditional Average Treatment Effect Predictions</h3>
-                <p class="paper-authors"><strong>Xinyun Lu</strong>, Haoang Chi, Zhiheng Zhang</p>
-                <p class="paper-summary">
-                  <span class="copy-en">A denoised conformal framework for selecting reliable treatment-effect predictions while controlling the false discovery rate.</span>
-                  <span class="copy-zh">以方差去噪与共形校准为核心，在控制错误发现率的同时筛选可靠的个体处理效应预测。</span>
-                </p>
-              </div>
-              <div class="paper-links">
-                <a href="https://arxiv.org/abs/2607.03161" target="_blank" rel="noreferrer">Paper <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="experience section-shell section-pad" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading reveal">
-          <p class="section-number">03 / <span class="copy-en">Selected experience</span><span class="copy-zh">精选经历</span></p>
-          <h2 id="experience-title">
-            <span class="copy-en">A private-sector lens on <em>hard problems.</em></span>
-            <span class="copy-zh zh-display">用产业视角，解决<em>困难问题</em>。</span>
-          </h2>
-          <p class="privacy-note">
-            <span class="copy-en">Selected at a high level to respect the confidential nature of financial research.</span>
-            <span class="copy-zh">鉴于金融研究的保密性，此处仅呈现概括性方向。</span>
-          </p>
-        </div>
-
-        <div class="experience-grid">
-          <article class="experience-card reveal">
-            <span class="experience-no">01</span>
-            <p class="experience-tag"><span class="copy-en">AI Engineering</span><span class="copy-zh">AI 算法工程</span></p>
-            <h3><span class="copy-en">Financial language systems</span><span class="copy-zh">金融语言智能系统</span></h3>
-            <p><span class="copy-en">Built production-oriented systems for financial text understanding, multimodal generation, and domain-specific agent planning.</span><span class="copy-zh">构建面向生产的金融文本理解、多模态生成与垂直领域智能体规划系统。</span></p>
           </article>
-          <article class="experience-card reveal" data-delay="80">
-            <span class="experience-no">02</span>
-            <p class="experience-tag"><span class="copy-en">Quantitative Research</span><span class="copy-zh">量化研究</span></p>
-            <h3><span class="copy-en">Signals, sequences, and decisions</span><span class="copy-zh">信号、时序与决策</span></h3>
-            <p><span class="copy-en">Explored signal discovery, market microstructure, time-series representation, and reinforcement-learning-based research workflows.</span><span class="copy-zh">研究信号发现、市场微观结构、金融时序表征与基于强化学习的研究流程。</span></p>
+
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Research project</span><span class="zh">研究项目</span><time datetime="2026">2026</time></div>
+            <div class="entry-body">
+              <h3>LoopOR: A Dual-Loop Workspace Agent for Full-Lifecycle Industrial Optimization</h3>
+              <p class="authors"><span class="en">First author</span><span class="zh">第一作者</span></p>
+              <p><span class="en">A dual-loop agent that edits models and checks solver feedback within a task, then saves versions of the workspace for future requests.</span><span class="zh">通过双层循环组织优化建模。内层修改模型并检查求解反馈，外层保留工作区版本，支持跨请求修订。</span></p>
+            </div>
           </article>
-          <article class="experience-card reveal" data-delay="160">
-            <span class="experience-no">03</span>
-            <p class="experience-tag"><span class="copy-en">Document Intelligence</span><span class="copy-zh">文档智能</span></p>
-            <h3><span class="copy-en">Structure from complexity</span><span class="copy-zh">从复杂文档中还原结构</span></h3>
-            <p><span class="copy-en">Designed multimodal pipelines for recovering complex financial tables and improving retrieval over structured numerical content.</span><span class="copy-zh">设计多模态流程，还原复杂金融表格，并提升结构化数值内容的检索能力。</span></p>
+
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Preprint</span><span class="zh">预印本</span><time datetime="2026">2026</time></div>
+            <div class="entry-body">
+              <h3><a href="https://arxiv.org/abs/2607.03161">Denoised Conformal Alignment for Reliable Selection of Conditional Average Treatment Effect Predictions</a></h3>
+              <p class="authors"><strong>Xinyun Lu</strong>, Haoang Chi, Zhiheng Zhang</p>
+              <p><span class="en">A conformal method for selecting reliable treatment-effect predictions while controlling the false discovery rate.</span><span class="zh">利用方差去噪和共形校准筛选可靠的处理效应预测，同时控制错误发现率。</span></p>
+              <div class="link-list"><a href="https://arxiv.org/abs/2607.03161">arXiv</a></div>
+            </div>
           </article>
         </div>
-
-        <div class="recognition reveal">
-          <p class="recognition-label">Selected recognition / 部分荣誉</p>
-          <div class="recognition-list">
-            <span>Top 10 Female Student / 校十佳女大学生</span>
-            <span>Youth Model Award / 校青年标兵</span>
-            <span>MCM Finalist · Top 2% / 美国大学生数学建模竞赛 F 奖 · 前 2%</span>
-          </div>
-        </div>
       </section>
 
-      <section class="writing section-pad" id="writing" aria-labelledby="writing-title">
-        <div class="section-shell">
-          <div class="section-heading section-heading-row reveal">
-            <div>
-              <p class="section-number">04 / <span class="copy-en">Writing & profiles</span><span class="copy-zh">文章与专访</span></p>
-              <h2 id="writing-title">
-                <span class="copy-en">Beyond the <em>work.</em></span>
-                <span class="copy-zh zh-display">研究之外的<em>我</em>。</span>
-              </h2>
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title"><span class="en">Experience</span><span class="zh">实习经历</span></h2>
+        <div class="entries">
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Jun–Nov 2026</span><span class="zh">2026.06–11</span></div>
+            <div class="entry-body">
+              <h3><span class="en">Agent Engineering Intern, Ubiquant Investment</span><span class="zh">九坤投资 · Agent 工程实习</span></h3>
+              <p><span class="en">Worked on multi-agent workflows for production monitoring and validation. Built a fund flow allocation module for a fund of funds and a tool for diagnosing optimization results.</span><span class="zh">参与生产系统的多智能体巡检与校验，负责 FOF 申赎资金分配模块，并开发用于解释优化结果和定位约束冲突的诊断工具。</span></p>
             </div>
-            <p class="section-note"><span class="copy-en">Selected Chinese-language features on learning, growth, and choosing an unconventional path.</span><span class="copy-zh">关于学习、成长与选择非标准路径的中文特写。</span></p>
-          </div>
-
-          <div class="article-list">
-            <a class="article-card reveal" href="https://mp.weixin.qq.com/s/Qbw5Ljmr0bGH7JQF3CGBlg" target="_blank" rel="noreferrer">
-              <span class="article-no">01</span>
-              <div>
-                <p class="article-kicker"><span class="copy-en">Profile</span><span class="copy-zh">人物专访</span></p>
-                <h3>“计”阅风华｜卢欣芸 点一首《通关》，停船靠岸</h3>
-              </div>
-              <span class="article-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="article-card reveal" href="https://mp.weixin.qq.com/s/TYVo78rYzPGiBFv1sDmveA" target="_blank" rel="noreferrer">
-              <span class="article-no">02</span>
-              <div>
-                <p class="article-kicker"><span class="copy-en">Youth profile</span><span class="copy-zh">青年特辑</span></p>
-                <h3>“统”领青春·五四特辑｜“青年标兵”卢欣芸：不要被世界改变，你就改变了世界</h3>
-              </div>
-              <span class="article-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="article-card reveal" href="https://mp.weixin.qq.com/s/bdOyK6oqowBjdV5nmR9oBQ" target="_blank" rel="noreferrer">
-              <span class="article-no">03</span>
-              <div>
-                <p class="article-kicker"><span class="copy-en">Campus profile</span><span class="copy-zh">校园人物</span></p>
-                <h3>十佳女大学生｜卢欣芸：芸芸众生，欣欣向荣</h3>
-              </div>
-              <span class="article-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
+          </article>
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Dec 2025–May 2026</span><span class="zh">2025.12–2026.05</span></div>
+            <div class="entry-body">
+              <h3><span class="en">LLM Algorithm Intern, Financial Research</span><span class="zh">大模型算法实习 · 金融投研</span></h3>
+              <p><span class="en">Built a financial research planner with Qwen3-8B and worked on planning data, LoRA SFT, GRPO rollouts, and reward design.</span><span class="zh">基于 Qwen3-8B 开发金融投研 Planner，负责规划数据、LoRA SFT、GRPO 候选采样与奖励设计。</span></p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Aug–Nov 2025</span><span class="zh">2025.08–11</span></div>
+            <div class="entry-body">
+              <h3><span class="en">Quantitative Research Intern</span><span class="zh">量化研究实习 · 高频信号</span></h3>
+              <p><span class="en">Aligned high-frequency order and trade data, replayed market events, and researched order-flow signals with out-of-sample evaluation.</span><span class="zh">对齐高频逐笔委托与成交数据，建立事件回放流程，研究订单流信号并开展滚动样本外验证。</span></p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Jan–Mar 2025</span><span class="zh">2025.01–03</span></div>
+            <div class="entry-body">
+              <h3><span class="en">LLM Algorithm Intern, Document Intelligence</span><span class="zh">大模型算法实习 · 文档智能</span></h3>
+              <p><span class="en">Built a multimodal pipeline for reconstructing complex tables in financial reports and retrieving structured numerical data.</span><span class="zh">构建多模态财报表格还原流程，恢复复杂表头与数值关系，并优化结构化数值检索。</span></p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="contact section-shell" aria-labelledby="contact-title">
-        <div class="contact-card reveal">
-          <p class="section-number">05 / <span class="copy-en">Connect</span><span class="copy-zh">联系</span></p>
-          <h2 id="contact-title">
-            <span class="copy-en">Curious minds make<br /><em>better questions.</em></span>
-            <span class="copy-zh zh-display">好奇心，让我们提出<br /><em>更好的问题。</em></span>
-          </h2>
-          <p><span class="copy-en">I'm always happy to exchange ideas about reliable AI, optimization agents, and interdisciplinary research.</span><span class="copy-zh">欢迎与我交流可靠 AI、运筹智能体与交叉研究。</span></p>
-          <a class="contact-link" href="https://www.linkedin.com/in/xinyun-lu-06838a339/" target="_blank" rel="noreferrer">
-            <span class="copy-en">Connect on LinkedIn</span><span class="copy-zh">在 LinkedIn 联系我</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+      <section class="section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title"><span class="en">Education</span><span class="zh">教育背景</span></h2>
+        <div class="entries">
+          <article class="entry">
+            <div class="entry-meta">2026–2028</div>
+            <div class="entry-body">
+              <h3><span class="en">Shanghai Jiao Tong University</span><span class="zh">上海交通大学</span></h3>
+              <p><span class="en">Master’s in Finance, Antai College of Economics and Management</span><span class="zh">安泰经济与管理学院，金融学硕士</span></p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="entry-meta">2022–2026</div>
+            <div class="entry-body">
+              <h3><span class="en">Shanghai University of Finance and Economics</span><span class="zh">上海财经大学</span></h3>
+              <p><span class="en">B.S. in Statistics, Experimental Program</span><span class="zh">统计学实验班，理学学士</span></p>
+            </div>
+          </article>
+        </div>
+        <p class="honors"><span class="en">Selected honors: COMAP Mathematical Contest in Modeling Finalist, SUFE Top Ten Female Students, and SUFE Youth Model Award.</span><span class="zh">部分荣誉：美国大学生数学建模竞赛 F 奖、上财十佳女大学生、上财青年标兵。</span></p>
+      </section>
+
+      <span id="writing" class="legacy-anchor" aria-hidden="true"></span>
+      <section class="section" id="interviews" aria-labelledby="interviews-title">
+        <h2 id="interviews-title"><span class="en">Interviews &amp; profiles</span><span class="zh">采访与人物报道</span></h2>
+        <div class="entries interviews">
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Graduate profile</span><span class="zh">毕业生专访</span><time datetime="2026-08">Aug 2026</time></div>
+            <div class="entry-body">
+              <h3 lang="zh-CN"><a href="https://ssds.sufe.edu.cn/1b/d2/c741a269266/page.htm">“计”阅风华｜卢欣芸 点一首《通关》，停船靠岸</a></h3>
+              <div class="link-list">
+                <a href="https://ssds.sufe.edu.cn/1b/d2/c741a269266/page.htm"><span class="en">SUFE website</span><span class="zh">上财官网</span></a>
+                <a href="https://mp.weixin.qq.com/s/Qbw5Ljmr0bGH7JQF3CGBlg"><span class="en">WeChat</span><span class="zh">微信公众号</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Youth profile</span><span class="zh">青年标兵专访</span></div>
+            <div class="entry-body">
+              <h3 lang="zh-CN"><a href="https://mp.weixin.qq.com/s/TYVo78rYzPGiBFv1sDmveA">“统”领青春·五四特辑｜“青年标兵”卢欣芸：不要被世界改变，你就改变了世界</a></h3>
+              <div class="link-list">
+                <a href="https://mp.weixin.qq.com/s/TYVo78rYzPGiBFv1sDmveA"><span class="en">WeChat</span><span class="zh">微信公众号</span></a>
+                <a href="https://www.thepaper.cn/newsDetail_forward_33137399"><span class="en">Award coverage</span><span class="zh">表彰报道</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="entry-meta"><span class="en">Campus profile</span><span class="zh">十佳女大学生专访</span></div>
+            <div class="entry-body">
+              <h3 lang="zh-CN"><a href="https://mp.weixin.qq.com/s/bdOyK6oqowBjdV5nmR9oBQ">十佳女大学生｜卢欣芸：芸芸众生，欣欣向荣</a></h3>
+              <div class="link-list">
+                <a href="https://mp.weixin.qq.com/s/bdOyK6oqowBjdV5nmR9oBQ"><span class="en">WeChat</span><span class="zh">微信公众号</span></a>
+                <a href="https://fwh.sufe.edu.cn/9c/f7/c11949a236791/page.htm"><span class="en">SUFE award announcement</span><span class="zh">上财表彰名单</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title"><span class="en">Open-source projects</span><span class="zh">开源小项目</span></h2>
+        <div class="project-grid">
+          <article>
+            <h3><a href="https://github.com/xinyunluuu/little-days">Little Days</a></h3>
+            <p><span class="en">A local-first scrapbook with editable collages and PNG export.</span><span class="zh">支持拼贴编辑和 PNG 导出的本地优先日常手账。</span></p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/xinyunluuu/mianjing-keeper">mianjing-keeper</a></h3>
+            <p><span class="en">An open-source knowledge base for organizing interview notes.</span><span class="zh">用于整理和复习面经的开源知识库。</span></p>
+          </article>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer section-shell">
-      <p>© <span id="year">2026</span> Xinyun Lu</p>
-      <p><span class="copy-en">Designed with clarity, curiosity, and care.</span><span class="copy-zh">以清晰、好奇与用心构建。</span></p>
-      <a href="#top"><span class="copy-en">Back to top</span><span class="copy-zh">回到顶部</span> ↑</a>
+    <footer class="shell site-footer">
+      <p>© Xinyun Lu</p>
+      <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span></a>
     </footer>
   </body>
 </html>

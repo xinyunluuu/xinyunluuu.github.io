@@ -19,4 +19,4 @@ Then open `http://localhost:4173`.
 
 ## Privacy choices
 
-The public site intentionally excludes the phone number, email address, GPA, employer names, confidential project details, and investment-performance metrics found in the source résumé. The résumé PDF itself is not included.
+The public site intentionally excludes the phone number, email address, GPA, non-public employer details, confidential project details, and investment-performance metrics found in the source résumé. The résumé PDF itself is not included.
