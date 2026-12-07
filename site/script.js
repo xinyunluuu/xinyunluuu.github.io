@@ -56,6 +56,11 @@ themeButton.addEventListener("click", () => {
 
 const clickEffects = document.querySelector(".click-effects");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const edgeWaves = [...document.querySelectorAll(".edge-ripple-source > span")].map((ring) => ({
+  ring,
+  timer: null,
+  animation: null,
+}));
 
 document.addEventListener("pointerup", (event) => {
   if (!event.isPrimary || event.button !== 0 || reducedMotion.matches) return;
@@ -64,6 +69,8 @@ document.addEventListener("pointerup", (event) => {
   ripple.className = "click-ripple";
   ripple.style.left = `${event.clientX}px`;
   ripple.style.top = `${event.clientY}px`;
+  ripple.style.setProperty("--ripple-size", `${5.5 + Math.random() * 2}rem`);
+  ripple.style.setProperty("--ripple-duration", `${1.02 + Math.random() * .36}s`);
   ripple.append(document.createElement("span"));
   ripple.addEventListener("animationend", (animation) => {
     if (animation.animationName === "ripple-fade") ripple.remove();
@@ -71,7 +78,37 @@ document.addEventListener("pointerup", (event) => {
   clickEffects.append(ripple);
 });
 
-reducedMotion.addEventListener("change", () => clickEffects.replaceChildren());
+function scheduleEdgeWave(wave, delay) {
+  if (document.hidden || reducedMotion.matches) return;
+
+  wave.timer = window.setTimeout(() => {
+    const scale = .72 + Math.random() * .52;
+    const duration = 5500 + Math.random() * 3500;
+    wave.animation = wave.ring.animate([
+      { transform: "scale(.14)", opacity: 0 },
+      { opacity: .32, offset: .18 },
+      { transform: `scale(${scale})`, opacity: 0 },
+    ], { duration, easing: "ease-out" });
+    wave.animation.onfinish = () => scheduleEdgeWave(wave, 1900 + Math.random() * 4900);
+  }, delay);
+}
+
+function refreshEdgeWaves() {
+  if (!Element.prototype.animate) return;
+
+  for (const wave of edgeWaves) {
+    window.clearTimeout(wave.timer);
+    wave.animation?.cancel();
+    scheduleEdgeWave(wave, 200 + Math.random() * 4100);
+  }
+}
+
+reducedMotion.addEventListener("change", () => {
+  clickEffects.replaceChildren();
+  refreshEdgeWaves();
+});
+document.addEventListener("visibilitychange", refreshEdgeWaves);
+refreshEdgeWaves();
 
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(([entry]) => {
