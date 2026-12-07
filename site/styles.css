@@ -224,7 +224,12 @@ h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .iic-mark { background: #183e58; padding: .46rem; }
 .iic-mark .company-mark-crop { aspect-ratio: 254 / 224; }
 .entry-body .senior-advisor { font-weight: 700; }
-.honors { margin-top: 1rem; border-top: 1px solid var(--line); }
+.honors { grid-column: 2 / -1; margin-top: .55rem; }
+.honors h4 {
+  margin: 0 0 .3rem;
+  color: var(--muted);
+  font: 600 .82rem/1.45 var(--sans);
+}
 .honors-list { margin: 0; padding-inline-start: 1.12rem; font-size: .945rem; }
 .honors-list li + li { margin-top: .24rem; }
 .honors-list li::marker { color: var(--accent); }
