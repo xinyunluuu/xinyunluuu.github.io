@@ -24,3 +24,5 @@ The public site intentionally excludes the phone number, email address, GPA, non
 ## Brand artwork
 
 The browser icon is from the [Shanghai Jiao Tong University website](https://www.sjtu.edu.cn/). Internship marks are from the [Ubiquant Investment](https://www.ubiquant.com/website/en), [Ruitian Capital](https://www.ruitiancapital.com/), [Luoshu Investments](https://www.luoshu.com/en/about-luo-shu), and [Alpha派](https://alphapai.cn/) websites.
+
+The GitHub and LinkedIn glyphs are from [Bootstrap Icons](https://icons.getbootstrap.com/) ([MIT license](site/assets/brands/bootstrap-icons-license.txt)). The RedNote icon is the [official website favicon](https://www.rednote.com/favicon.ico).
