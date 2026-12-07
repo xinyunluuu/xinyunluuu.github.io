@@ -184,6 +184,22 @@ h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .internship .entry-meta { text-align: right; }
 .internship h3 a { color: var(--accent); text-decoration-color: currentColor; }
 .entry-body .internship-role { color: var(--muted); font-size: .865rem; font-weight: 600; margin-top: .12rem; }
+.internship-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .32rem .45rem;
+  margin: .55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.internship-stack li {
+  padding: .1rem .48rem;
+  border-radius: .28rem;
+  background: var(--wash);
+  color: var(--body);
+  font-size: .81rem;
+  line-height: 1.55;
+}
 .company-mark {
   display: grid;
   place-items: center;
