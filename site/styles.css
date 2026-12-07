@@ -27,10 +27,33 @@
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1.75rem; }
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   background: var(--paper);
   color: var(--body);
   font: 400 1rem/1.65 var(--sans);
+}
+body::before {
+  --grid-core-inset: min(25rem, 41vw);
+  --grid-core: rgb(0 0 0 / .24);
+  --grid-mask:
+    radial-gradient(ellipse min(26rem, 51vw) 18rem at min(87%, calc(50% + 20rem)) 15rem, rgb(0 0 0 / .78), transparent),
+    linear-gradient(to right, #000, var(--grid-core) calc(50% - var(--grid-core-inset)),
+      var(--grid-core) calc(50% + var(--grid-core-inset)), #000);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  color: var(--accent);
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  opacity: .14;
+  -webkit-mask-image: var(--grid-mask);
+  mask-image: var(--grid-mask);
 }
 
 a { color: var(--accent); text-underline-offset: .22em; }
@@ -114,18 +137,6 @@ img { display: block; max-width: 100%; }
   -webkit-mask-image: radial-gradient(ellipse at 77% 38%, #000 37%, transparent 76%);
   mask-image: radial-gradient(ellipse at 77% 38%, #000 37%, transparent 76%);
 }
-.intro-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, currentColor 1px, transparent 1px),
-    linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 1.5rem 1.5rem;
-  -webkit-mask-image: linear-gradient(to right, transparent 11%, #000 55%, #000 86%, transparent);
-  mask-image: linear-gradient(to right, transparent 11%, #000 55%, #000 86%, transparent);
-  opacity: .14;
-}
 .intro-trace {
   position: absolute;
   inset-block-start: var(--trace-top);
@@ -175,13 +186,55 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: no-preference) {
   .intro-trace::after {
     box-shadow: 0 0 .5rem color-mix(in srgb, currentColor 45%, transparent);
-    animation: trace-signal 2.85s var(--trace-delay) ease-in-out both;
+    animation: trace-signal 4.8s var(--trace-delay) ease-in-out infinite both;
   }
+  .intro-offscreen .intro-trace::after { animation-play-state: paused; }
 }
 @keyframes trace-signal {
   0% { opacity: 0; transform: translateX(0); }
-  18%, 72% { opacity: .85; }
-  100% { opacity: .38; transform: translateX(var(--trace-run)); }
+  12%, 59% { opacity: .85; }
+  76%, 100% { opacity: 0; transform: translateX(var(--trace-run)); }
+}
+.click-effects {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--accent);
+}
+.click-ripple {
+  position: absolute;
+  width: 3.65rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  animation: ripple-fade .65s ease-out both;
+}
+.click-ripple::before, .click-ripple::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.click-ripple::before {
+  inset: 0;
+  border: 1px solid currentColor;
+  animation: ripple-expand .65s ease-out both;
+}
+.click-ripple::after {
+  inset: 50% auto auto 50%;
+  width: .28rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+  box-shadow: 0 0 .45rem currentColor;
+}
+@keyframes ripple-fade {
+  0% { opacity: .72; }
+  100% { opacity: 0; }
+}
+@keyframes ripple-expand {
+  0% { transform: scale(.08); }
+  100% { transform: scale(1); }
 }
 h1 {
   font: 600 clamp(3.25rem, 7.2vw, 5.1rem)/.98 var(--serif);
@@ -342,6 +395,12 @@ h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 }
 
 @media (max-width: 31rem) {
+  body::before {
+    --grid-core: rgb(0 0 0 / .18);
+    --grid-mask:
+      radial-gradient(ellipse 12rem 10rem at 86% 10.5rem, rgb(0 0 0 / .52), transparent),
+      linear-gradient(to right, #000, var(--grid-core) 13%, var(--grid-core) 87%, #000);
+  }
   .shell { width: calc(100% - 2rem); }
   .intro { grid-template-columns: minmax(0, 1fr) 5.65rem; column-gap: .75rem; row-gap: .9rem; }
   .intro-backdrop { inset-inline-end: -.85rem; width: min(20rem, 100%); max-height: 19rem; }

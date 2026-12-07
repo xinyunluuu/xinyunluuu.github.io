@@ -53,3 +53,26 @@ themeButton.addEventListener("click", () => {
   savePreference("xinyun-theme", root.dataset.theme);
   updateControls();
 });
+
+const clickEffects = document.querySelector(".click-effects");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+document.addEventListener("pointerup", (event) => {
+  if (!event.isPrimary || event.button !== 0 || reducedMotion.matches) return;
+
+  const ripple = document.createElement("span");
+  ripple.className = "click-ripple";
+  ripple.style.left = `${event.clientX}px`;
+  ripple.style.top = `${event.clientY}px`;
+  ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  clickEffects.append(ripple);
+});
+
+reducedMotion.addEventListener("change", () => clickEffects.replaceChildren());
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    entry.target.classList.toggle("intro-offscreen", !entry.isIntersecting);
+  });
+  observer.observe(document.querySelector(".intro"));
+}
