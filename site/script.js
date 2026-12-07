@@ -56,11 +56,9 @@ themeButton.addEventListener("click", () => {
 
 const clickEffects = document.querySelector(".click-effects");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const edgeWaves = [...document.querySelectorAll(".edge-ripple-source > span")].map((ring) => ({
-  ring,
-  timer: null,
-  animation: null,
-}));
+const edgeWaves = [...document.querySelectorAll(".edge-ripple-bank")].flatMap((bank) =>
+  [...bank.children].map((source, lane) => ({ source, lane, animations: [] })),
+);
 
 document.addEventListener("pointerup", (event) => {
   if (!event.isPrimary || event.button !== 0 || reducedMotion.matches) return;
@@ -78,29 +76,44 @@ document.addEventListener("pointerup", (event) => {
   clickEffects.append(ripple);
 });
 
-function scheduleEdgeWave(wave, delay) {
+function startEdgeWave(wave, initial = false) {
+  for (const animation of wave.animations) {
+    animation.onfinish = null;
+    animation.cancel();
+  }
+  wave.animations = [];
   if (document.hidden || reducedMotion.matches) return;
 
-  wave.timer = window.setTimeout(() => {
-    const scale = .72 + Math.random() * .52;
-    const duration = 5500 + Math.random() * 3500;
-    wave.animation = wave.ring.animate([
-      { transform: "scale(.14)", opacity: 0 },
-      { opacity: .32, offset: .18 },
-      { transform: `scale(${scale})`, opacity: 0 },
-    ], { duration, easing: "ease-out" });
-    wave.animation.onfinish = () => scheduleEdgeWave(wave, 1900 + Math.random() * 4900);
-  }, delay);
+  const { source, lane } = wave;
+  source.style.left = `${27 + Math.random() * 46}%`;
+  source.style.top = `${(lane === 0 ? 14 : 60) + Math.random() * 24}%`;
+  source.style.setProperty("--wave-size", (.82 + Math.random() * .43).toString());
+
+  const duration = 5500 + Math.random() * 3500;
+  const phase = initial ? Math.random() * duration * .38 : 0;
+  wave.animations = [...source.children].map((ring, index) => {
+    const animation = ring.animate([
+      { transform: `scale(${.27 - index * .08})`, opacity: .63 - index * .08 },
+      { opacity: .72 - index * .08, offset: .2 },
+      { opacity: .44 - index * .06, offset: .74 },
+      { opacity: .22 - index * .025, offset: .97 },
+      { transform: `scale(${1.16 - index * .19})`, opacity: 0 },
+    ], {
+      duration,
+      delay: index * 140,
+      easing: "linear",
+      fill: "forwards",
+    });
+    animation.currentTime = phase;
+    return animation;
+  });
+  wave.animations.at(-1).onfinish = () => startEdgeWave(wave);
 }
 
 function refreshEdgeWaves() {
   if (!Element.prototype.animate) return;
 
-  for (const wave of edgeWaves) {
-    window.clearTimeout(wave.timer);
-    wave.animation?.cancel();
-    scheduleEdgeWave(wave, 200 + Math.random() * 4100);
-  }
+  for (const wave of edgeWaves) startEdgeWave(wave, true);
 }
 
 reducedMotion.addEventListener("change", () => {
