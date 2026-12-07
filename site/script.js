@@ -64,7 +64,10 @@ document.addEventListener("pointerup", (event) => {
   ripple.className = "click-ripple";
   ripple.style.left = `${event.clientX}px`;
   ripple.style.top = `${event.clientY}px`;
-  ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  ripple.append(document.createElement("span"));
+  ripple.addEventListener("animationend", (animation) => {
+    if (animation.animationName === "ripple-fade") ripple.remove();
+  });
   clickEffects.append(ripple);
 });
 
