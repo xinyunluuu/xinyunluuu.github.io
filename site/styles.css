@@ -134,13 +134,13 @@ h1 {
   border-radius: .55rem .1rem .55rem .1rem;
 }
 .portrait-crop img {
-  /* Show a 580px-wide crop starting at (350, 560) in the original photo. */
+  /* Show a 675px-wide crop starting at (290, 518) in the original photo. */
   position: absolute;
-  width: 186.21%;
+  width: 160.00%;
   max-width: none;
   height: auto;
-  inset-inline-start: -60.34%;
-  inset-block-start: -74.92%;
+  inset-inline-start: -42.96%;
+  inset-block-start: -59.55%;
 }
 .link-list { gap: .4rem 1rem; }
 .link-list a { font-size: .875rem; font-weight: 700; }
