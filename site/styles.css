@@ -182,6 +182,7 @@ h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   align-items: start;
 }
 .internship .entry-meta { text-align: right; }
+.internship h3 a { color: var(--accent); text-decoration-color: currentColor; }
 .entry-body .internship-role { color: var(--muted); font-size: .865rem; font-weight: 600; margin-top: .12rem; }
 .company-mark {
   display: grid;
