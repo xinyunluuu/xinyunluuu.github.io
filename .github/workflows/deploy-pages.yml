@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -35,6 +36,20 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Wait for the Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifacts="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages"
+          for attempt in {1..15}; do
+            if artifact_id=$(gh api "$artifacts" --jq '.artifacts[] | select(.expired == false) | .id') && [[ -n "$artifact_id" ]]; then
+              echo "Pages artifact $artifact_id is available."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::GitHub Pages artifact was not visible after upload."
+          exit 1
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
