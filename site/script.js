@@ -58,17 +58,17 @@ const intro = document.querySelector(".intro");
 const clickEffects = document.querySelector(".click-effects");
 const gutters = [...document.querySelectorAll(".ripple-gutter")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const waveReach = 1.16;
+const ambientWaves = new Set();
+const slots = Array.from({ length: 8 }, (_, index) => index);
+const ambientWaveCount = 4;
 let introVisible = true;
 
-function animateWaterWave(layer, { x, y, limit, onFinish, staggerStart }) {
+function animateWaterWave(layer, x, y, onFinish, staggerStart = false) {
   const wave = document.createElement("div");
   wave.className = "water-wave";
   wave.style.left = x;
-  wave.style.setProperty("--wave-y", y);
+  wave.style.top = y;
   wave.style.setProperty("--wave-size", (.82 + Math.random() * .43).toString());
-  wave.style.setProperty("--wave-reach", waveReach);
-  if (limit !== undefined) wave.style.setProperty("--wave-limit", `${limit}px`);
 
   for (let index = 0; index < 3; index++) wave.append(document.createElement("span"));
   layer.append(wave);
@@ -82,7 +82,7 @@ function animateWaterWave(layer, { x, y, limit, onFinish, staggerStart }) {
       { opacity: .44 - index * .06, offset: .74 },
       { opacity: .22 - index * .025, offset: .97 },
       // The innermost ring stays faintly visible until the group is replaced.
-      { transform: `scale(${waveReach - index * .19})`, opacity: index === 2 && onFinish ? .065 : 0 },
+      { transform: `scale(${1.16 - index * .19})`, opacity: index === 2 && onFinish ? .065 : 0 },
     ], { duration, delay: index * 140, fill: "both" });
     animation.currentTime = phase;
     return animation;
@@ -94,13 +94,17 @@ function animateWaterWave(layer, { x, y, limit, onFinish, staggerStart }) {
   };
 }
 
-function addAmbientWave(gutter, bandStart, staggerStart = false) {
-  animateWaterWave(gutter, {
-    x: `${36 + Math.random() * 28}%`,
-    y: `${bandStart + Math.random() * 7}%`,
-    staggerStart,
-    onFinish: () => addAmbientWave(gutter, bandStart),
-  });
+function addAmbientWave(previousSlot, staggerStart = false) {
+  // Four height bands per side keep expanding waves from sharing a center.
+  const free = slots.filter((slot) => !ambientWaves.has(slot) && slot !== previousSlot);
+  const slot = free[Math.floor(Math.random() * free.length)];
+  const x = `${27 + Math.random() * 46}%`;
+  const y = `${8 + (slot % 4) * 23 + Math.random() * 15}%`;
+  ambientWaves.add(slot);
+  animateWaterWave(gutters[Math.floor(slot / 4)], x, y, () => {
+    ambientWaves.delete(slot);
+    addAmbientWave(slot);
+  }, staggerStart);
 }
 
 function updateWaves() {
@@ -111,12 +115,10 @@ function updateWaves() {
     }
     layer.replaceChildren();
   }
+  ambientWaves.clear();
   if (!introVisible || document.hidden || reducedMotion.matches) return;
 
-  for (const gutter of gutters) {
-    addAmbientWave(gutter, 24, true);
-    addAmbientWave(gutter, 65, true);
-  }
+  while (ambientWaves.size < ambientWaveCount) addAmbientWave(undefined, true);
 }
 
 if ("animate" in Element.prototype) {
@@ -124,14 +126,9 @@ if ("animate" in Element.prototype) {
     if (!event.isPrimary || event.button !== 0 || reducedMotion.matches) return;
 
     const bounds = clickEffects.getBoundingClientRect();
-    const y = event.clientY - bounds.top;
-    if (y < 0 || y >= bounds.height) return;
-    const clearance = Math.min(y, bounds.height - y);
-    animateWaterWave(clickEffects, {
-      x: `${event.clientX - bounds.left}px`,
-      y: `${y}px`,
-      limit: Math.max(0, (clearance - 2) * 2 / waveReach),
-    });
+    const { clientX, clientY } = event;
+    if (clientY < bounds.top || clientY >= bounds.bottom) return;
+    animateWaterWave(clickEffects, `${clientX - bounds.left}px`, `${clientY - bounds.top}px`);
   });
 
   reducedMotion.addEventListener("change", updateWaves);
