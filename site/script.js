@@ -24,7 +24,6 @@ function updateControls() {
   const dark = root.dataset.theme === "dark";
 
   root.lang = chinese ? "zh-CN" : "en";
-  document.title = chinese ? "卢欣芸 · Xinyun Lu" : "Xinyun Lu · 卢欣芸";
   languageButton.textContent = chinese ? "EN" : "中文";
   languageButton.setAttribute("aria-label", chinese ? "Switch to English" : "切换到中文");
   themeButton.textContent = chinese ? (dark ? "浅色" : "深色") : (dark ? "Light" : "Dark");
