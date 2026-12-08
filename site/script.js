@@ -54,78 +54,100 @@ themeButton.addEventListener("click", () => {
   updateControls();
 });
 
+const intro = document.querySelector(".intro");
 const clickEffects = document.querySelector(".click-effects");
+const gutters = [...document.querySelectorAll(".ripple-gutter")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const edgeWaves = [...document.querySelectorAll(".edge-ripple-bank")].flatMap((bank) =>
-  [...bank.children].map((source, lane) => ({ source, lane, animations: [] })),
-);
+const ambientWaves = new Set();
+const slots = Array.from({ length: 8 }, (_, index) => index);
+let introVisible = true;
+let ambientTarget = 4;
 
-document.addEventListener("pointerup", (event) => {
-  if (!event.isPrimary || event.button !== 0 || reducedMotion.matches) return;
+function animateWaterWave(layer, x, y, onFinish, staggerStart = false) {
+  const wave = document.createElement("div");
+  wave.className = "water-wave";
+  wave.style.left = x;
+  wave.style.top = y;
+  wave.style.setProperty("--wave-size", (.82 + Math.random() * .43).toString());
 
-  const ripple = document.createElement("span");
-  ripple.className = "click-ripple";
-  ripple.style.left = `${event.clientX}px`;
-  ripple.style.top = `${event.clientY}px`;
-  ripple.style.setProperty("--ripple-size", `${5.5 + Math.random() * 2}rem`);
-  ripple.style.setProperty("--ripple-duration", `${1.02 + Math.random() * .36}s`);
-  ripple.append(document.createElement("span"));
-  ripple.addEventListener("animationend", (animation) => {
-    if (animation.animationName === "ripple-fade") ripple.remove();
-  });
-  clickEffects.append(ripple);
-});
-
-function startEdgeWave(wave, initial = false) {
-  for (const animation of wave.animations) {
-    animation.onfinish = null;
-    animation.cancel();
-  }
-  wave.animations = [];
-  if (document.hidden || reducedMotion.matches) return;
-
-  const { source, lane } = wave;
-  source.style.left = `${27 + Math.random() * 46}%`;
-  source.style.top = `${(lane === 0 ? 14 : 60) + Math.random() * 24}%`;
-  source.style.setProperty("--wave-size", (.82 + Math.random() * .43).toString());
+  for (let index = 0; index < 3; index++) wave.append(document.createElement("span"));
+  layer.append(wave);
 
   const duration = 5500 + Math.random() * 3500;
-  const phase = initial ? Math.random() * duration * .38 : 0;
-  wave.animations = [...source.children].map((ring, index) => {
+  const phase = staggerStart ? Math.random() * duration * .65 : 0;
+  const animations = [...wave.children].map((ring, index) => {
     const animation = ring.animate([
       { transform: `scale(${.27 - index * .08})`, opacity: .63 - index * .08 },
       { opacity: .72 - index * .08, offset: .2 },
       { opacity: .44 - index * .06, offset: .74 },
       { opacity: .22 - index * .025, offset: .97 },
-      { transform: `scale(${1.16 - index * .19})`, opacity: 0 },
-    ], {
-      duration,
-      delay: index * 140,
-      easing: "linear",
-      fill: "forwards",
-    });
+      // The innermost ring stays faintly visible until the group is replaced.
+      { transform: `scale(${1.16 - index * .19})`, opacity: index === 2 && onFinish ? .065 : 0 },
+    ], { duration, delay: index * 140, fill: "both" });
     animation.currentTime = phase;
     return animation;
   });
-  wave.animations.at(-1).onfinish = () => startEdgeWave(wave);
+  animations.at(-1).onfinish = () => {
+    if (!wave.isConnected) return;
+    wave.remove();
+    onFinish?.();
+  };
 }
 
-function refreshEdgeWaves() {
-  if (!Element.prototype.animate) return;
-
-  for (const wave of edgeWaves) startEdgeWave(wave, true);
+function addAmbientWave(required, previousSlot, staggerStart = false) {
+  // Four height bands per side keep expanding waves from sharing a center.
+  const free = slots.filter((slot) => !ambientWaves.has(slot) && slot !== previousSlot);
+  const slot = free[Math.floor(Math.random() * free.length)];
+  const x = `${27 + Math.random() * 46}%`;
+  const y = `${8 + (slot % 4) * 23 + Math.random() * 15}%`;
+  ambientWaves.add(slot);
+  animateWaterWave(gutters[Math.floor(slot / 4)], x, y, () => {
+    ambientWaves.delete(slot);
+    if (required) {
+      addAmbientWave(true, slot);
+      ambientTarget = 4 + Math.floor(Math.random() * 3);
+    }
+    while (ambientWaves.size < ambientTarget) addAmbientWave(false, slot);
+  }, staggerStart);
 }
 
-reducedMotion.addEventListener("change", () => {
-  clickEffects.replaceChildren();
-  refreshEdgeWaves();
-});
-document.addEventListener("visibilitychange", refreshEdgeWaves);
-refreshEdgeWaves();
+function updateWaves() {
+  for (const layer of [...gutters, clickEffects]) {
+    for (const animation of layer.getAnimations({ subtree: true })) {
+      animation.onfinish = null;
+      animation.cancel();
+    }
+    layer.replaceChildren();
+  }
+  ambientWaves.clear();
+  if (!introVisible || document.hidden || reducedMotion.matches) return;
+
+  ambientTarget = 4 + Math.floor(Math.random() * 3);
+  while (ambientWaves.size < ambientTarget) addAmbientWave(ambientWaves.size < 4, undefined, true);
+}
+
+if ("animate" in Element.prototype) {
+  document.addEventListener("pointerup", (event) => {
+    if (!event.isPrimary || event.button !== 0 || reducedMotion.matches) return;
+
+    const bounds = clickEffects.getBoundingClientRect();
+    const { clientX, clientY } = event;
+    if (clientY < bounds.top || clientY >= bounds.bottom) return;
+    animateWaterWave(clickEffects, `${clientX - bounds.left}px`, `${clientY - bounds.top}px`);
+  });
+
+  reducedMotion.addEventListener("change", updateWaves);
+  document.addEventListener("visibilitychange", updateWaves);
+  updateWaves();
+}
 
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(([entry]) => {
-    entry.target.classList.toggle("intro-offscreen", !entry.isIntersecting);
+    const visible = entry.isIntersecting;
+    intro.classList.toggle("intro-offscreen", !visible);
+    if (introVisible === visible) return;
+    introVisible = visible;
+    if ("animate" in Element.prototype) updateWaves();
   });
-  observer.observe(document.querySelector(".intro"));
+  observer.observe(intro);
 }
