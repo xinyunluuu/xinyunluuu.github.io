@@ -97,7 +97,7 @@ img { display: block; max-width: 100%; }
 .preferences button:hover { background: var(--wash); }
 
 .intro {
-  --wave-diameter: clamp(11rem, 17vw, 19rem);
+  --wave-diameter: clamp(8.5rem, 14vw, 14.5rem);
   position: relative;
   isolation: isolate;
   padding: 3.65rem 0 3.3rem;
@@ -213,10 +213,16 @@ img { display: block; max-width: 100%; }
 .ripple-gutter--left { left: 0; --wave-fade: right; }
 .ripple-gutter--right { right: 0; --wave-fade: left; }
 .water-wave {
+  --wave-box: min(calc(var(--wave-diameter) * var(--wave-size)), 28%, var(--wave-limit, 100%));
   position: absolute;
-  width: calc(var(--wave-diameter) * var(--wave-size, 1));
+  top: var(--wave-y);
+  height: var(--wave-box);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
+}
+.ripple-gutter .water-wave {
+  --wave-clearance: calc(var(--wave-box) * var(--wave-reach) / 2 + .75rem);
+  top: clamp(var(--wave-clearance), var(--wave-y), calc(100% - var(--wave-clearance)));
 }
 .water-wave > span {
   position: absolute;
